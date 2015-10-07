@@ -13,7 +13,7 @@ Welcome! There is a large collection of PIC codes here with a range of complexit
 
 2. Each sub-directory contains a complete, standalone PIC implementation.
 
-3. *Where to Start*? The directory `serial` contains the basic, classic, serial Particle-In-Cell codes. For those new to PIC it is the perfect place to start... no bells or whistles... just a simple way to see how PIC codes work. For people already experienced with PIC, `serial` provides electrostatic, electromagnetic, and Darwin codes in 1D, 2D, and 3D that can be used in benchmarking or as unit-testing scaffolding. 
+3. *Where to Start*? The directory `serial` contains the basic, classic, serial Particle-In-Cell codes. For those new to PIC it is the perfect place to start... no bells or whistles... just a simple way to see how PIC codes work. For people already experienced with PIC, `serial` provides electrostatic, electromagnetic, and Darwin codes in 1D, 2D, and 3D that can be used in benchmarking or as unit-testing scaffolding.  For those interested primarily in algorithms, the 2D electrostatic codes are a good place to start.  
 
 4. To see the range of available codes, check out the [Directory Overviews](#overview-of-codes-directories) and [Code Table](#whats-what) sections.
 
