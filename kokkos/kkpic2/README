@@ -1,0 +1,47 @@
+Skeleton 2D Electrostatic Kokkos Particle-in-Cell (PIC) codes
+Kokkos port of the CUDA C codes in ../../gpu/gpupic2
+CUDA codes by Viktor K. Decyk, UCLA
+copyright 2013, regents of the university of california
+
+These codes are the CUDA C skeleton codes in gpu/gpupic2 with the CUDA
+kernels ported to Kokkos.  The algorithms, the tiles, the team scratch
+(shared memory) layouts and the C and Fortran interfaces are the same
+as in the CUDA version, so the two can be compared line by line.  The
+physics, the units and the parallel algorithms are described in the
+README and the PDF files in gpu/gpupic2.  The main programs use NVIDIA
+cuFFT for the FFTs, so the Kokkos CUDA backend is required.
+
+Files:
+  kkdefs.h: Kokkos types and the kk_launch helper, which runs a
+            CUDA-style kernel as a Kokkos team policy
+  kklib2.cpp: Kokkos utility library (replaces gpulib2.cu)
+  kkpush2.cpp: Kokkos particle and field kernels (replaces gpupush2.cu)
+  kkfft2.cpp: cuFFT wrappers and transposes (replaces gpufft2.cu)
+  kkpic2.c, kkpic2.f90, kkpic2.f03: main programs in C, Fortran 90
+            and Fortran 2003
+  push2.c, push2.f: host routines for initialization and the field solver tables
+  gpulib2.h and the other .h files: C headers, as in gpu/gpupic2
+  *_h.f90, *_c.f03: Fortran interfaces, as in gpu/gpupic2
+
+Building:
+Set KOKKOS_PATH (the Kokkos source directory), KOKKOS_ARCH (the GPU,
+for example Ampere80) and CUDAHOME in the Makefile, then type
+
+make
+
+which builds the Kokkos library in this directory and creates three
+executables.  To run:
+
+./ckkpic2     (C main program)
+./fkkpic2     (Fortran 90 main program)
+./f03kkpic2   (Fortran 2003 main program)
+
+Compare the energies printed with the output file in gpu/gpupic2.
+See ../README.md for how the CUDA kernels map to Kokkos and for the
+changes made in the port.
+
+No warranty for proper operation of this software is given or implied.
+Software or information may be copied, distributed, and used at own
+risk; it may not be distributed without this notice included verbatim
+with each file.  If use of these codes results in a publication, an
+acknowledgement is requested.

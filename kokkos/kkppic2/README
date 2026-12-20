@@ -1,0 +1,49 @@
+Skeleton 2D Electrostatic Kokkos-MPI Particle-in-Cell (PIC) codes
+Kokkos port of the CUDA C codes in ../../gpu/gpuppic2
+CUDA codes by Viktor K. Decyk, UCLA
+copyright 2013, regents of the university of california
+
+These codes are the CUDA C skeleton codes in gpu/gpuppic2 with the CUDA
+kernels ported to Kokkos.  The algorithms, the tiles, the team scratch
+(shared memory) layouts and the C and Fortran interfaces are the same
+as in the CUDA version, so the two can be compared line by line.  The
+physics, the units and the parallel algorithms are described in the
+README and the PDF files in gpu/gpuppic2.  The main programs use NVIDIA
+cuFFT for the FFTs, so the Kokkos CUDA backend is required.
+
+Files:
+  kkdefs.h: Kokkos types and the kk_launch helper, which runs a
+            CUDA-style kernel as a Kokkos team policy
+  kklib2.cpp: Kokkos utility library (replaces gpulib2.cu)
+  kkppush2.cpp: Kokkos particle and field kernels (replaces gpuppush2.cu)
+  kkpfft2.cpp: cuFFT wrappers and transposes (replaces gpupfft2.cu)
+  kkppic2.c, kkppic2.f90, kkppic2.f03: main programs in C, Fortran 90
+            and Fortran 2003
+  ppush2.c, ppush2.f: host routines for initialization;
+  pplib2.c, pplib2.f90: MPI communication;
+  gpplib2.c, gpplib2.f90, gpplib2.f03: MPI-GPU transposes, FFT and sort drivers
+  gpulib2.h and the other .h files: C headers, as in gpu/gpuppic2
+  *_h.f90, *_c.f03: Fortran interfaces, as in gpu/gpuppic2
+
+Building:
+Set KOKKOS_PATH (the Kokkos source directory), KOKKOS_ARCH (the GPU,
+for example Ampere80) and CUDAHOME in the Makefile, then type
+
+make
+
+which builds the Kokkos library in this directory and creates three
+executables.  To run:
+
+mpirun -np 4 ./ckkppic2     (C main program)
+mpirun -np 4 ./fkkppic2     (Fortran 90 main program)
+mpirun -np 4 ./f03kkppic2   (Fortran 2003 main program)
+
+Compare the energies printed with the output file in gpu/gpuppic2.
+See ../README.md for how the CUDA kernels map to Kokkos and for the
+changes made in the port.
+
+No warranty for proper operation of this software is given or implied.
+Software or information may be copied, distributed, and used at own
+risk; it may not be distributed without this notice included verbatim
+with each file.  If use of these codes results in a publication, an
+acknowledgement is requested.
