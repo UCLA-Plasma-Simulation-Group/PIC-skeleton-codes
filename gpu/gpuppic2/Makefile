@@ -68,32 +68,32 @@
 # Makefile Intel compiler with Linux
 
 # MPI
-MPIFC = mpiifort
-MPICC = mpiicc
+# MPIFC = mpiifort
+# MPICC = mpiicc
+# 
+# CC = icc
 
-CC = icc
-
-OPTS90 = -O3
+#OPTS90 = -O3
 #OPTS90 = -O3 -r8
 #OPTS90 = -O3 -CB -r8 -warn all -std90
 
-FF03 = -Tf
-OPTS03 = -O3 -free -std03
+#FF03 = -Tf
+#OPTS03 = -O3 -free -std03
 #OPTS03 = -O3 -r8 -free -std03
 #OPTS03 = -O3 -CB -r8 -warn all -free -std03
 
-CCOPTS = -O3 -Wall -std=c99
+#CCOPTS = -O3 -Wall -std=c99
 
 #CUDA
-LOPTS =
+#LOPTS =
 #CULIBS = -L/usr/local/cuda/lib64 -lcuda -lcudart -lcufft
 #CULIBS = -L/usr/local/cuda/lib -lcuda -lcudart -lcufft
 #CULIBS = -L/u/local/cuda/4.0.17/lib64 -lcuda -lcudart -lcufft
 #CULIBS = -L/u/local/cuda/4.0.17/lib64 -lcudart -lcufft
-CULIBS = -L/u/local/cuda/5.0/lib64 -lcudart -lcufft
+#CULIBS = -L/u/local/cuda/5.0/lib64 -lcudart -lcufft
 #CULIBS = -lcudart -lcufft
 
-NVOPTS = -O3 -arch sm_20
+#NVOPTS = -O3 -arch sm_20
 
 # Makefile gfortran compiler with Linux
 
@@ -170,6 +170,33 @@ NVOPTS = -O3 -arch sm_20
 #CCOPTS = -O3
 #CULIBS = -lcufft
 #NVOPTS = -O3 -arch sm_20
+
+#TP12
+# Makefile gfortran/gcc + OpenMPI + CUDA 12.6 on TP12 (Ubuntu, GeForce RTX 2060, sm_75)
+
+MPIFC = mpif90
+MPICC = mpicc
+
+CC = gcc
+
+OPTS90 = -O3 -fallow-argument-mismatch
+#OPTS90 = -O3 -fdefault-real-8 -fdefault-double-8
+#OPTS90 = -O3 -fcheck=bounds -fdefault-real-8 -fdefault-double-8 -Wall -std=f95
+
+OPTS03 = -O3 -fallow-argument-mismatch
+#OPTS03 = -O3 -fdefault-real-8 -fdefault-double-8
+#OPTS03 = -O3 -fcheck=bounds -fdefault-real-8 -fdefault-double-8 -Wall -std=f2003
+
+CCOPTS = -O3 -Wall -std=c99
+FF03 =
+
+#CUDA
+CUDAHOME = /usr/local/cuda-12.6
+LOPTS = -lstdc++
+CULIBS = -L$(CUDAHOME)/lib64 -lcuda -lcudart -lcufft -lm
+#NVOPTS = -O3 -arch sm_75 -ccbin gcc-13 -Xptxas=-v
+NVOPTS = -O3 -arch sm_75 -ccbin gcc-13
+
 
 #
 

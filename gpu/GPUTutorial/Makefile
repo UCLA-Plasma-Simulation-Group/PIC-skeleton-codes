@@ -2,21 +2,21 @@
 
 # Makefile gfortran compiler with Linux
 
-FC90 = gfortran
-CC = gcc
+#FC90 = gfortran
+#CC = gcc
 
-OPTS90 = -O3
+#OPTS90 = -O3
 #OPTS90 = -O3 -fcheck=bounds -Wall -std=f95
 #OPTS90 = -O3 -fdefault-real-8
 #OPTS90 = -O3 -fcheck=bounds -fdefault-real-8 -Wall -std=f95
 
-CCOPTS = -O3 -Wall
+#CCOPTS = -O3 -Wall
 
 # Makefile Cuda Fortran PGI compiler with Linux
 
-FCU90 = pgf90 -Mcuda 
+#FCU90 = pgf90 -Mcuda 
 
-OPTS90 = -O3
+#OPTS90 = -O3
 #OPTS90 = -O3 -Mbounds -Mstandard
 #OPTS90 = -O3 -r8
 #OPTS90 = -O3 -Mbounds -r8 -Mstandard
@@ -35,13 +35,37 @@ OPTS90 = -O3
 #CULIBS = -lSystemStubs -L$(CUDAHOME)/lib -lcuda -lcudart
 
 #CUDA for Linux
-CUDAHOME = /u/local/cuda/5.5
+#CUDAHOME = /u/local/cuda/5.5
 
-FNVOPTS = -O3 -ta=nvidia:cc20
-NVOPTS = -O3 -arch sm_20
+#FNVOPTS = -O3 -ta=nvidia:cc20
+#NVOPTS = -O3 -arch sm_20
 
-CULIBS = -L$(CUDAHOME)/lib64 -lcuda -lcudart
+#CULIBS = -L$(CUDAHOME)/lib64 -lcuda -lcudart
 #CULIBS = -L$(CUDAHOME)/lib -lcuda -lcudart
+
+#TP12
+# Makefile gfortran/gcc + CUDA 12.6 on TP12 (Ubuntu, GeForce RTX 2060, sm_75)
+
+FC90 = gfortran
+CC = gcc
+
+OPTS90 = -O3
+#OPTS90 = -O3 -fcheck=bounds -Wall -std=f95
+
+CCOPTS = -O3 -Wall
+
+# CUDA Fortran (nvfortran) for the fcexample targets
+# NVIDIA HPC SDK (nvfortran) is NOT installed on TP12 yet; these
+# settings assume it is installed and its bin directory is on PATH.
+FCU90 = nvfortran -cuda
+FNVOPTS = -O3 -cuda -gpu=cc75
+
+#CUDA
+CUDAHOME = /usr/local/cuda-12.6
+LOPTS = -lstdc++
+NVOPTS = -O3 -arch sm_75 -ccbin gcc-13
+CULIBS = -L$(CUDAHOME)/lib64 -lcuda -lcudart
+
 
 #
 

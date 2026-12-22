@@ -2,9 +2,39 @@
 
 # Makefile Cuda Fortran PGI compiler with Linux
 
-FCU90 = pgf90 -Mcuda
+#FCU90 = pgf90 -Mcuda
 #FCU90 = pgf90 -Mcuda=emu
-FC90 = pgf90
+#FC90 = pgf90
+#CC = gcc
+
+#FCUOPTS90 = -O3
+#FCUOPTS90 = -O3 -r8
+#FCUOPTS90 = -O3 -Mbounds -Mstandard
+#FCUOPTS90 = -O3 -r8 -Mbounds -Mstandard
+
+#OPTS90 = -O3
+#OPTS90 = -O3 -r8
+
+#CCOPTS = -O3 -Wall -std=c99
+
+#FNVOPTS = -O3 -ta=nvidia:cc20
+#FNVOPTS = -O3 -r8 -ta=nvidia:cc20
+#FNVOPTS = -O3 -ta=nvidia:cc20 -Mbounds -Mstandard
+#FNVOPTS = -O3 -r8 -ta=nvidia:cc20 -Mbounds -Mstandard
+#NVOPTS = -O3 -arch sm_20
+
+#LEGACY = -Mnomain
+
+#CULIBS = -L/u/local/cuda/5.0/lib64 -lcudart -lcufft
+
+#TP12
+# Makefile CUDA Fortran (nvfortran) + CUDA 12.6 on TP12 (Ubuntu, GeForce RTX 2060, sm_75)
+# NVIDIA HPC SDK (nvfortran) is NOT installed on TP12 yet; these
+# settings assume it is installed and its bin directory is on PATH.
+
+FCU90 = nvfortran -cuda
+#FCU90 = nvfortran -cuda -gpu=cc75,emu
+FC90 = nvfortran
 CC = gcc
 
 FCUOPTS90 = -O3
@@ -17,15 +47,15 @@ OPTS90 = -O3
 
 CCOPTS = -O3 -Wall -std=c99
 
-FNVOPTS = -O3 -ta=nvidia:cc20
-#FNVOPTS = -O3 -r8 -ta=nvidia:cc20
-#FNVOPTS = -O3 -ta=nvidia:cc20 -Mbounds -Mstandard
-#FNVOPTS = -O3 -r8 -ta=nvidia:cc20 -Mbounds -Mstandard
-NVOPTS = -O3 -arch sm_20
+FNVOPTS = -O3 -cuda -gpu=cc75
+#FNVOPTS = -O3 -r8 -cuda -gpu=cc75
+NVOPTS = -O3 -arch sm_75 -ccbin gcc-13
 
 LEGACY = -Mnomain
 
-CULIBS = -L/u/local/cuda/5.0/lib64 -lcudart -lcufft
+LOPTS =
+CULIBS = -L/usr/local/cuda-12.6/lib64 -lcudart -lcufft
+
 
 #
 

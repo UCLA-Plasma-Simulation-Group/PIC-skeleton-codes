@@ -91,28 +91,28 @@
 
 # Makefile gfortran compiler with Linux
 
-FC90 = gfortran
-FC03 = gfortran
-CC = gcc
+#FC90 = gfortran
+#FC03 = gfortran
+#CC = gcc
 
-OPTS90 = -O3
+#OPTS90 = -O3
 #OPTS90 = -O3 -fdefault-real-8
 #OPTS90 = -O3 -fbounds-check -fdefault-real-8 -Wall -std=f95
 
-OPTS03 = -O3
+#OPTS03 = -O3
 #OPTS03 = -O3 -fdefault-real-8
 #OPTS03 = -O3 -fbounds-check -fdefault-real-8 -fdefault-double-8 -Wall -std=f2003
 
-CCOPTS = -O3 -Wall -std=c99
+#CCOPTS = -O3 -Wall -std=c99
 
 #CUDA
-CUDAHOME = /u/local/cuda/5.5
-LOPTS =
-CULIBS = -L$(CUDAHOME)/lib64 -lcudart -lcufft
+#CUDAHOME = /u/local/cuda/5.5
+#LOPTS =
+#CULIBS = -L$(CUDAHOME)/lib64 -lcudart -lcufft
 #CULIBS = -L$(CUDAHOME)/lib -lcudart -lcufft
 #NVOPTS = -O3 -Xptxas=-v
 #NVOPTS = -O3 -arch sm_12
-NVOPTS = -O3 -arch sm_20
+#NVOPTS = -O3 -arch sm_20
 
 # Makefile PGI compiler with Linux
 
@@ -153,6 +153,32 @@ NVOPTS = -O3 -arch sm_20
 #CCOPTS = -O3
 #CULIBS = -lcufft
 #NVOPTS = -O3 -arch sm_20
+
+#TP12
+# Makefile gfortran/gcc + CUDA 12.6 on TP12 (Ubuntu, GeForce RTX 2060, sm_75)
+
+FC90 = gfortran
+FC03 = gfortran
+CC = gcc
+
+OPTS90 = -O3
+#OPTS90 = -O3 -fdefault-real-8 -fdefault-double-8
+#OPTS90 = -O3 -fcheck=bounds -fdefault-real-8 -fdefault-double-8 -Wall -std=f95
+
+OPTS03 = -O3
+#OPTS03 = -O3 -fdefault-real-8 -fdefault-double-8
+#OPTS03 = -O3 -fcheck=bounds -fdefault-real-8 -fdefault-double-8 -Wall -std=f2003
+
+CCOPTS = -O3 -Wall -std=c99
+FF03 =
+
+#CUDA
+CUDAHOME = /usr/local/cuda-12.6
+LOPTS = -lstdc++
+CULIBS = -L$(CUDAHOME)/lib64 -lcuda -lcudart -lcufft
+#NVOPTS = -O3 -arch sm_75 -ccbin gcc-13 -Xptxas=-v
+NVOPTS = -O3 -arch sm_75 -ccbin gcc-13
+
 
 #
 

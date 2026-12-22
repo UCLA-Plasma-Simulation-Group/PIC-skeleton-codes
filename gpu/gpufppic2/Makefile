@@ -3,34 +3,66 @@
 # Makefile CUDA Fortran PGI compiler with Linux
 
 # OpenMPI
-MPIFC = pgf90 -I/u/local/compilers/intel-cs/2013.0.028/mpi/intel64/include
+#MPIFC = pgf90 -I/u/local/compilers/intel-cs/2013.0.028/mpi/intel64/include
 
-FCU90 = pgf90
+#FCU90 = pgf90
 #FCU90 = pgf90 -Mcuda=emu
+#CC = gcc
+
+#OPTS90 = -O3
+#OPTS90 = -O3 -r8
+#OPTS90 = -O3 -Mbounds -r8 -Mstandard
+
+#CCOPTS = -O3 -Wall -std=c99
+#LEGACY = -Mnomain
+
+#CUDA
+#LOPTS =
+#CULIBS = -L/usr/local/cuda/lib64 -lcuda -lcudart -lcufft
+#CULIBS = -L/usr/local/cuda/lib -lcuda -lcudart -lcufft
+#CULIBS = -L/u/local/cuda/4.0.17/lib64 -lcuda -lcudart -lcufft
+#CULIBS = -L/u/local/cuda/4.0.17/lib64 -lcudart -lcufft
+#CULIBS = -lcudart -lcufft
+#LMPILIBS= -L/u/local/compilers/intel-cs/2013.0.028/mpi/intel64/lib \
+#-lmpigf -lmpi -lmpigi -ldl -lrt -lpthread
+
+#FNVOPTS = -O3 -ta=nvidia:cc20
+#FNVOPTS = -O3 -r8 -ta=nvidia:cc20
+#FNVOPTS = -O3 -ta=nvidia:cc20 -Mbounds -Mstandard
+#FNVOPTS = -O3 -r8 -ta=nvidia:cc20 -Mbounds -Mstandard
+#NVOPTS = -O3 -arch sm_20
+
+#TP12
+# Makefile CUDA Fortran (nvfortran) + MPI + CUDA 12.6 on TP12 (Ubuntu, GeForce RTX 2060, sm_75)
+# NVIDIA HPC SDK (nvfortran) is NOT installed on TP12 yet; these
+# settings assume it is installed and its bin directory is on PATH.
+# MPIFC must be an MPI wrapper built for nvfortran (e.g. the HPC SDK's
+# bundled mpif90); the system OpenMPI mpif90 wraps gfortran and won't work.
+
+MPIFC = mpif90
+
+FCU90 = nvfortran -cuda
 CC = gcc
 
 OPTS90 = -O3
 #OPTS90 = -O3 -r8
 #OPTS90 = -O3 -Mbounds -r8 -Mstandard
 
+OPTS03 = -O3
+FF03 =
+
 CCOPTS = -O3 -Wall -std=c99
 LEGACY = -Mnomain
 
 #CUDA
 LOPTS =
-#CULIBS = -L/usr/local/cuda/lib64 -lcuda -lcudart -lcufft
-#CULIBS = -L/usr/local/cuda/lib -lcuda -lcudart -lcufft
-#CULIBS = -L/u/local/cuda/4.0.17/lib64 -lcuda -lcudart -lcufft
-#CULIBS = -L/u/local/cuda/4.0.17/lib64 -lcudart -lcufft
-CULIBS = -lcudart -lcufft
-LMPILIBS= -L/u/local/compilers/intel-cs/2013.0.028/mpi/intel64/lib \
--lmpigf -lmpi -lmpigi -ldl -lrt -lpthread
+CULIBS = -L/usr/local/cuda-12.6/lib64 -lcudart -lcufft
+LMPILIBS =
 
-FNVOPTS = -O3 -ta=nvidia:cc20
-#FNVOPTS = -O3 -r8 -ta=nvidia:cc20
-#FNVOPTS = -O3 -ta=nvidia:cc20 -Mbounds -Mstandard
-#FNVOPTS = -O3 -r8 -ta=nvidia:cc20 -Mbounds -Mstandard
-NVOPTS = -O3 -arch sm_20
+FNVOPTS = -O3 -cuda -gpu=cc75
+#FNVOPTS = -O3 -r8 -cuda -gpu=cc75
+NVOPTS = -O3 -arch sm_75 -ccbin gcc-13
+
 
 #
 
